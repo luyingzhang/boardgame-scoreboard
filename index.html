@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桌遊即時計分與勝負判定板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>桌遊計分板</h1>
+  <button type="button" id="helpBtn" class="btn small">使用說明</button>
+</header>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">使用說明</h2>
+  <ol>
+    <li>開局：選擇規則、人數（2～4 人）、輸入暱稱、目標分數，並指定起始玩家。</li>
+    <li>每位玩家用大按鈕 +1 / −1 調整各項分數與「發展卡張數」，總分自動加總。</li>
+    <li>任何人達到目標分，畫面會顯示「進入最後一輪」，並標示要玩到哪一位結束。</li>
+    <li>最後一輪結束後按「結束並結算」，系統依分數排名；同分時依規則（預設：發展卡較少者勝）判定。</li>
+    <li>按錯可按「復原上一步」。資料只存在本機瀏覽器，重新整理不會消失；「重置開新局」會清除。</li>
+  </ol>
+  <p>本工具不需登入、不連網、不蒐集任何資料。</p>
+  <button type="button" id="helpClose" class="btn">關閉</button>
+</dialog>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>開源（MIT）・資料僅存於本機 localStorage</footer>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
